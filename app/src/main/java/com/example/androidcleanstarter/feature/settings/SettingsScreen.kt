@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.androidcleanstarter.BuildConfig
 import com.example.androidcleanstarter.R
 import com.example.androidcleanstarter.core.designsystem.component.ConfirmationDialog
 import com.example.androidcleanstarter.core.designsystem.component.StarterLoadingState
@@ -174,7 +175,7 @@ internal fun SettingsScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    text = stringResource(R.string.version_name, "1.0"),
+                    text = stringResource(R.string.version_name, BuildConfig.VERSION_NAME),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )
