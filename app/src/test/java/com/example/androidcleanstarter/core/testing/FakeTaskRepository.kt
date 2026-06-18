@@ -18,6 +18,8 @@ class FakeTaskRepository(
     val completionUpdates = mutableListOf<Pair<String, Boolean>>()
     val deletedTaskIds = mutableListOf<String>()
     val addedTasks = mutableListOf<Pair<String, String>>()
+    val currentTasks: List<Task>
+        get() = tasksFlow.value
 
     override fun observeTasks(): Flow<List<Task>> = tasksFlow
 

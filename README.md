@@ -2,7 +2,7 @@
 
 AndroidCleanStarter is a reusable, learning-friendly foundation for modern Android applications. It is intentionally small: a sample Tasks app will demonstrate production patterns without letting product complexity obscure the architecture.
 
-> **Current status:** Phase 4 of 6 is complete. The task workflow now supports viewing, refreshing, creating, completing, and deleting tasks through tested MVVM paths. Settings persistence arrives in Phase 5.
+> **Current status:** Phase 5 of 6 is complete. The sample app now has its complete task workflow plus persisted dark-mode and dynamic-color settings, clear-local-data, and an about section. Phase 6 adds the final open-source documentation and CI polish.
 
 ## Why this template exists
 
@@ -17,7 +17,7 @@ Starting a new Android app often means repeating the same decisions around archi
 - Gradle Version Catalog
 - Room and Flow
 - StateFlow and lifecycle-aware Compose state
-- DataStore (planned phase)
+- DataStore Preferences
 - JUnit, Flow testing, Room tests, and Compose UI tests
 
 ## Implemented features
@@ -43,6 +43,11 @@ Starting a new Android app often means repeating the same decisions around archi
 - One-time navigation and snackbar effects
 - Add Task navigation with contextual top bar and back action
 - End-to-end Compose test covering save, navigation, Room, and list update
+- Persisted dark-mode and dynamic-color controls
+- Root-level theme updates driven by DataStore Flow
+- First-launch preference support
+- Clear-local-task-data confirmation and feedback
+- Settings persistence test across activity recreation
 
 ## Architecture overview
 
@@ -52,7 +57,7 @@ The finished template follows a Clean Architecture-inspired MVVM flow:
 Compose UI -> ViewModel -> Use Case -> Repository -> Room / DataStore / Fake API
 ```
 
-The repository refreshes remote DTOs into Room entities and exposes domain tasks as a `Flow`. Use cases express each user action, ViewModels convert state and validation results into immutable UI state, and Compose collects it with lifecycle awareness. One-time effects handle transient navigation and snackbar commands.
+Repositories expose Room task data and DataStore preferences as domain `Flow` values. Use cases express each user action, ViewModels convert state and validation results into immutable UI state, and Compose collects it with lifecycle awareness. The root ViewModel applies persisted theme preferences, while one-time effects handle transient navigation and snackbar commands.
 
 ## Current package structure
 
@@ -63,15 +68,20 @@ com.example.androidcleanstarter/
 ├── core/
 │   ├── common/dispatcher/
 │   ├── database/
+│   ├── datastore/
 │   ├── designsystem/
 │   │   ├── component/
 │   │   └── theme/
 │   └── navigation/
-├── data/task/
-│   ├── local/
-│   ├── mapper/
-│   ├── remote/
-│   └── repository/
+├── data/
+│   ├── settings/
+│   │   ├── local/
+│   │   └── repository/
+│   └── task/
+│       ├── local/
+│       ├── mapper/
+│       ├── remote/
+│       └── repository/
 ├── di/
 ├── domain/
 │   ├── model/
@@ -83,7 +93,7 @@ com.example.androidcleanstarter/
     └── settings/
 ```
 
-DataStore, Settings ViewModel, and their tests are introduced by Phase 5, avoiding empty placeholder packages.
+Community files, long-form architecture/testing/template guides, roadmap, and CI are introduced by Phase 6.
 
 ## Run the app
 
@@ -105,10 +115,10 @@ From the command line:
 2. Core data layer — complete
 3. Tasks feature — complete
 4. Add Task feature — complete
-5. Settings and DataStore
+5. Settings and DataStore — complete
 6. Open-source polish and CI
 
-See the summaries for [Phase 1](docs/PHASE_1_SUMMARY.md), [Phase 2](docs/PHASE_2_SUMMARY.md), [Phase 3](docs/PHASE_3_SUMMARY.md), and [Phase 4](docs/PHASE_4_SUMMARY.md) for the concepts, important files, and design decisions introduced so far. Full architecture, testing, template-renaming, contribution, roadmap, screenshot, and license documentation will be completed in Phase 6.
+See the summaries for [Phase 1](docs/PHASE_1_SUMMARY.md), [Phase 2](docs/PHASE_2_SUMMARY.md), [Phase 3](docs/PHASE_3_SUMMARY.md), [Phase 4](docs/PHASE_4_SUMMARY.md), and [Phase 5](docs/PHASE_5_SUMMARY.md) for the concepts, important files, and design decisions introduced so far. Full architecture, testing, template-renaming, contribution, roadmap, screenshot, and license documentation will be completed in Phase 6.
 
 ## License
 
