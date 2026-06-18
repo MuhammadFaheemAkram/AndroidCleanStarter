@@ -2,7 +2,7 @@
 
 AndroidCleanStarter is a reusable, learning-friendly foundation for modern Android applications. It is intentionally small: a sample Tasks app will demonstrate production patterns without letting product complexity obscure the architecture.
 
-> **Current status:** Phase 2 of 6 is complete. The app has a tested Room database, fake task API, model mappers, repository boundary, and Hilt data modules. The placeholder UI will consume this foundation in Phase 3.
+> **Current status:** Phase 3 of 6 is complete. The Tasks screen now observes Room through a use-case and ViewModel StateFlow, refreshes from the fake API, and supports completion and deletion. Add Task arrives in Phase 4.
 
 ## Why this template exists
 
@@ -16,7 +16,8 @@ Starting a new Android app often means repeating the same decisions around archi
 - Hilt dependency injection
 - Gradle Version Catalog
 - Room and Flow
-- DataStore and StateFlow (planned phases)
+- StateFlow and lifecycle-aware Compose state
+- DataStore (planned phase)
 - JUnit, Flow testing, Room tests, and Compose UI tests (planned phases)
 
 ## Implemented features
@@ -26,13 +27,18 @@ Starting a new Android app often means repeating the same decisions around archi
 - Light, dark, and Android 12+ dynamic-color theme support
 - Central Tasks, Add Task, and Settings route definitions
 - Material 3 top app bar and bottom navigation
-- Stateless Tasks and Settings placeholder screens
+- Real stateless Tasks screen and a Settings placeholder
 - Separate task DTO, Room entity, and domain model
 - Retrofit-style fake task API with deterministic demo data
 - Room DAO, database, and exported version-1 schema
 - Repository implementation coordinating local and remote task data
 - Qualified coroutine dispatcher and Hilt data bindings
 - In-memory Room instrumentation tests
+- Task use cases and Hilt ViewModel
+- Loading, empty, error, and pull-to-refresh states
+- Completion toggles and confirmed deletion
+- Reusable task card and state components
+- Local unit tests for use cases, Flow, and ViewModel state
 
 ## Architecture overview
 
@@ -42,7 +48,7 @@ The finished template follows a Clean Architecture-inspired MVVM flow:
 Compose UI -> ViewModel -> Use Case -> Repository -> Room / DataStore / Fake API
 ```
 
-Phases 1 and 2 establish both ends of that flow. The repository now refreshes remote DTOs into Room entities and exposes domain tasks as a `Flow`; Phase 3 will connect that stream to a ViewModel and the Tasks UI.
+The repository refreshes remote DTOs into Room entities and exposes domain tasks as a `Flow`. Use cases express each user action, the ViewModel converts the stream into immutable `TasksUiState`, and Compose collects it with lifecycle awareness.
 
 ## Current package structure
 
@@ -53,7 +59,9 @@ com.example.androidcleanstarter/
 ├── core/
 │   ├── common/dispatcher/
 │   ├── database/
-│   ├── designsystem/theme/
+│   ├── designsystem/
+│   │   ├── component/
+│   │   └── theme/
 │   └── navigation/
 ├── data/task/
 │   ├── local/
@@ -63,13 +71,14 @@ com.example.androidcleanstarter/
 ├── di/
 ├── domain/
 │   ├── model/
-│   └── repository/
+│   ├── repository/
+│   └── usecase/
 └── feature/
     ├── tasks/
     └── settings/
 ```
 
-DataStore, use-case, ViewModel, reusable component, and feature-test packages are introduced by the phases that implement them, avoiding empty placeholder packages.
+DataStore, Add Task, Settings ViewModel, and their tests are introduced by the phases that implement them, avoiding empty placeholder packages.
 
 ## Run the app
 
@@ -89,12 +98,12 @@ From the command line:
 
 1. Project foundation — complete
 2. Core data layer — complete
-3. Tasks feature
+3. Tasks feature — complete
 4. Add Task feature
 5. Settings and DataStore
 6. Open-source polish and CI
 
-See [`docs/PHASE_1_SUMMARY.md`](docs/PHASE_1_SUMMARY.md) and [`docs/PHASE_2_SUMMARY.md`](docs/PHASE_2_SUMMARY.md) for the concepts, important files, and design decisions introduced so far. Full architecture, testing, template-renaming, contribution, roadmap, screenshot, and license documentation will be completed in Phase 6.
+See the summaries for [Phase 1](docs/PHASE_1_SUMMARY.md), [Phase 2](docs/PHASE_2_SUMMARY.md), and [Phase 3](docs/PHASE_3_SUMMARY.md) for the concepts, important files, and design decisions introduced so far. Full architecture, testing, template-renaming, contribution, roadmap, screenshot, and license documentation will be completed in Phase 6.
 
 ## License
 
