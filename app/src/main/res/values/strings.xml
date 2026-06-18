@@ -2,6 +2,12 @@
     <string name="app_name">AndroidCleanStarter</string>
     <string name="tasks">Tasks</string>
     <string name="settings">Settings</string>
+    <string name="add_task">Add task</string>
+    <string name="task_title">Title</string>
+    <string name="task_description">Description</string>
+    <string name="save_task">Save task</string>
+    <string name="saving_task">Saving task</string>
+    <string name="navigate_back">Navigate back</string>
     <string name="settings_placeholder">App preferences will arrive in Phase 5.</string>
     <string name="tasks_empty_title">No tasks yet</string>
     <string name="tasks_empty_message">Pull to refresh and load the starter tasks.</string>

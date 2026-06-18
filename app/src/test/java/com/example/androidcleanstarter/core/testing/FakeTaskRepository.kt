@@ -12,10 +12,12 @@ class FakeTaskRepository(
 
     var refreshedTasks: List<Task> = initialTasks
     var refreshError: Throwable? = null
+    var addError: Throwable? = null
     var refreshCallCount = 0
         private set
     val completionUpdates = mutableListOf<Pair<String, Boolean>>()
     val deletedTaskIds = mutableListOf<String>()
+    val addedTasks = mutableListOf<Pair<String, String>>()
 
     override fun observeTasks(): Flow<List<Task>> = tasksFlow
 
@@ -25,7 +27,10 @@ class FakeTaskRepository(
         tasksFlow.value = refreshedTasks
     }
 
-    override suspend fun addTask(title: String, description: String) = Unit
+    override suspend fun addTask(title: String, description: String) {
+        addError?.let { throw it }
+        addedTasks += title to description
+    }
 
     override suspend fun updateTaskCompletion(taskId: String, isCompleted: Boolean) {
         completionUpdates += taskId to isCompleted

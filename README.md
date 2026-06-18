@@ -2,7 +2,7 @@
 
 AndroidCleanStarter is a reusable, learning-friendly foundation for modern Android applications. It is intentionally small: a sample Tasks app will demonstrate production patterns without letting product complexity obscure the architecture.
 
-> **Current status:** Phase 3 of 6 is complete. The Tasks screen now observes Room through a use-case and ViewModel StateFlow, refreshes from the fake API, and supports completion and deletion. Add Task arrives in Phase 4.
+> **Current status:** Phase 4 of 6 is complete. The task workflow now supports viewing, refreshing, creating, completing, and deleting tasks through tested MVVM paths. Settings persistence arrives in Phase 5.
 
 ## Why this template exists
 
@@ -18,7 +18,7 @@ Starting a new Android app often means repeating the same decisions around archi
 - Room and Flow
 - StateFlow and lifecycle-aware Compose state
 - DataStore (planned phase)
-- JUnit, Flow testing, Room tests, and Compose UI tests (planned phases)
+- JUnit, Flow testing, Room tests, and Compose UI tests
 
 ## Implemented features
 
@@ -39,6 +39,10 @@ Starting a new Android app often means repeating the same decisions around archi
 - Completion toggles and confirmed deletion
 - Reusable task card and state components
 - Local unit tests for use cases, Flow, and ViewModel state
+- Validated Add Task form with save progress
+- One-time navigation and snackbar effects
+- Add Task navigation with contextual top bar and back action
+- End-to-end Compose test covering save, navigation, Room, and list update
 
 ## Architecture overview
 
@@ -48,7 +52,7 @@ The finished template follows a Clean Architecture-inspired MVVM flow:
 Compose UI -> ViewModel -> Use Case -> Repository -> Room / DataStore / Fake API
 ```
 
-The repository refreshes remote DTOs into Room entities and exposes domain tasks as a `Flow`. Use cases express each user action, the ViewModel converts the stream into immutable `TasksUiState`, and Compose collects it with lifecycle awareness.
+The repository refreshes remote DTOs into Room entities and exposes domain tasks as a `Flow`. Use cases express each user action, ViewModels convert state and validation results into immutable UI state, and Compose collects it with lifecycle awareness. One-time effects handle transient navigation and snackbar commands.
 
 ## Current package structure
 
@@ -74,11 +78,12 @@ com.example.androidcleanstarter/
 │   ├── repository/
 │   └── usecase/
 └── feature/
+    ├── addtask/
     ├── tasks/
     └── settings/
 ```
 
-DataStore, Add Task, Settings ViewModel, and their tests are introduced by the phases that implement them, avoiding empty placeholder packages.
+DataStore, Settings ViewModel, and their tests are introduced by Phase 5, avoiding empty placeholder packages.
 
 ## Run the app
 
@@ -99,11 +104,11 @@ From the command line:
 1. Project foundation — complete
 2. Core data layer — complete
 3. Tasks feature — complete
-4. Add Task feature
+4. Add Task feature — complete
 5. Settings and DataStore
 6. Open-source polish and CI
 
-See the summaries for [Phase 1](docs/PHASE_1_SUMMARY.md), [Phase 2](docs/PHASE_2_SUMMARY.md), and [Phase 3](docs/PHASE_3_SUMMARY.md) for the concepts, important files, and design decisions introduced so far. Full architecture, testing, template-renaming, contribution, roadmap, screenshot, and license documentation will be completed in Phase 6.
+See the summaries for [Phase 1](docs/PHASE_1_SUMMARY.md), [Phase 2](docs/PHASE_2_SUMMARY.md), [Phase 3](docs/PHASE_3_SUMMARY.md), and [Phase 4](docs/PHASE_4_SUMMARY.md) for the concepts, important files, and design decisions introduced so far. Full architecture, testing, template-renaming, contribution, roadmap, screenshot, and license documentation will be completed in Phase 6.
 
 ## License
 
