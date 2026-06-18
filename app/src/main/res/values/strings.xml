@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">AndroidCleanStarter</string>
+    <string name="tasks">Tasks</string>
+    <string name="settings">Settings</string>
+    <string name="tasks_placeholder">Your tasks will appear here in Phase 3.</string>
+    <string name="settings_placeholder">App preferences will arrive in Phase 5.</string>
+</resources>
