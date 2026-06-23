@@ -35,7 +35,7 @@ Suppose the new package is `com.yourcompany.yourapp`.
 6. Search for the old identifier:
 
 ```bash
-rg "com\.example\.androidcleanstarter|AndroidCleanStarter"
+rg "co\.bitfuse\.androidcleanstarter|AndroidCleanStarter"
 ```
 
 7. Rebuild and run all tests.

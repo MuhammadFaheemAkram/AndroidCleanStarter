@@ -65,7 +65,7 @@ Read the full [architecture guide](docs/ARCHITECTURE.md).
 ## Package structure
 
 ```text
-com.example.androidcleanstarter/
+co.bitfuse.androidcleanstarter/
 ├── AndroidCleanStarterApp.kt
 ├── MainActivity.kt
 ├── MainViewModel.kt
@@ -139,7 +139,7 @@ The APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 1. Create a repository from this template or clone it.
 2. Change `rootProject.name` in `settings.gradle.kts`.
 3. Change `namespace` and `applicationId` in `app/build.gradle.kts`.
-4. Refactor `com.example.androidcleanstarter` from Android Studio so packages and imports move safely.
+4. If you want a different package, use Android Studio refactoring so packages and imports move safely.
 5. Rename `AndroidCleanStarterApp`, theme symbols, resources, and visible app strings.
 6. Replace the sample task feature or use it as the pattern for your first feature.
 

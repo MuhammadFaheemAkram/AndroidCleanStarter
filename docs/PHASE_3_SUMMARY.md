@@ -168,7 +168,7 @@ Loading, empty, error, task-card, and confirmation components belong in `core/de
 ## Folder Structure Changes
 
 ```text
-com.example.androidcleanstarter/
+co.bitfuse.androidcleanstarter/
 ├── core/designsystem/component/
 ├── domain/usecase/
 └── feature/tasks/
@@ -177,7 +177,7 @@ com.example.androidcleanstarter/
     ├── TasksUiState.kt
     └── TasksViewModel.kt
 
-app/src/test/java/com/example/androidcleanstarter/
+app/src/test/java/co/bitfuse/androidcleanstarter/
 ├── core/testing/
 ├── domain/usecase/
 └── feature/tasks/

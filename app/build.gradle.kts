@@ -10,7 +10,7 @@ ksp {
 }
 
 android {
-    namespace = "com.example.androidcleanstarter"
+    namespace = "co.bitfuse.androidcleanstarter"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -18,7 +18,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.androidcleanstarter"
+        applicationId = "co.bitfuse.androidcleanstarter"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

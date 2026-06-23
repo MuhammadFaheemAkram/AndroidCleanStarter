@@ -120,7 +120,7 @@ Feature-level entry composables. Today they forward layout padding to stateless 
 ## Folder Structure Changes
 
 ```text
-app/src/main/java/com/example/androidcleanstarter/
+app/src/main/java/co/bitfuse/androidcleanstarter/
 ├── core/
 │   ├── designsystem/
 │   │   └── theme/

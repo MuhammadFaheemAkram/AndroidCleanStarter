@@ -182,7 +182,7 @@ The app-level state owner for theme preferences. Its wider scope is appropriate 
 ## Folder Structure Changes
 
 ```text
-com.example.androidcleanstarter/
+co.bitfuse.androidcleanstarter/
 ├── MainViewModel.kt
 ├── core/datastore/
 ├── data/settings/

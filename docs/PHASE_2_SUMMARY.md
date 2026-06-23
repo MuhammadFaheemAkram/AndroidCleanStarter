@@ -168,7 +168,7 @@ Each module groups bindings by concern. This avoids one oversized dependency mod
 ## Folder Structure Changes
 
 ```text
-com.example.androidcleanstarter/
+co.bitfuse.androidcleanstarter/
 ├── core/
 │   ├── common/dispatcher/
 │   └── database/

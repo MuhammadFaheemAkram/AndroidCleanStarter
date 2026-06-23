@@ -164,7 +164,7 @@ The Android integration boundary. It obtains the Hilt ViewModel, collects StateF
 ## Folder Structure Changes
 
 ```text
-com.example.androidcleanstarter/
+co.bitfuse.androidcleanstarter/
 ├── core/designsystem/component/
 │   ├── StarterButton.kt
 │   ├── StarterTextField.kt
